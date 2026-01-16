@@ -53,7 +53,7 @@ class ServiceFactories:
             tts_config = tts_config_registry.get_default_config_for_system()
 
         return TTSAudioGenerator(
-            text_input_queue=text_input_queue,
+            tts_input_queue=text_input_queue,
             audio_output_queue=audio_output_queue,
             tts_config=tts_config
         )
@@ -99,17 +99,17 @@ def get_core_voice_service_definitions(system_language: str, tts_config: BaseTTS
         # ),
 
         # ASR语音识别服务
-        ServiceDefinition(
-            name="asr_worker",
-            factory=lambda: ServiceFactories.create_asr_worker(system_language),
-            dependencies=[]
-        ),
+        # ServiceDefinition(
+        #     name="asr_worker",
+        #     factory=lambda: ServiceFactories.create_asr_worker(system_language),
+        #     dependencies=[]
+        # ),
 
         # LLM文本生成服务
         ServiceDefinition(
             name="llm_generator",
             factory=ServiceFactories.create_llm_generator,
-            dependencies=["asr_worker"],
+            dependencies=[],
             startup_timeout=180  # LLM服务启动较慢，增加超时时间
         ),
 

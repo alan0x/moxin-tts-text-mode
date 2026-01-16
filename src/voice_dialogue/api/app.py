@@ -54,7 +54,7 @@ def _register_routes(app: FastAPI):
     # API路由
     v1_router = APIRouter(prefix="/api/v1")
     v1_router.include_router(tts_routes.router, prefix="/tts", tags=["TTS模型管理"])
-    v1_router.include_router(asr_routes.router, prefix="/asr", tags=["ASR模型管理"])
+    # v1_router.include_router(asr_routes.router, prefix="/asr", tags=["ASR模型管理"])
     v1_router.include_router(system_routes.router, prefix="/system", tags=["系统管理"])
     v1_router.include_router(settings_routes.router, prefix="/settings", tags=["设置管理"])
     app.include_router(v1_router)

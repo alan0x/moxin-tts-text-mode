@@ -313,7 +313,8 @@ Moxin-TTS/
 uv run python main.py --mode cli --language zh --speaker "罗翔" --disable-echo-cancellation
 
 # 仅测试TTS功能
-uv run python test_tts.py
+uv run python main.py --mode text --language zh --speaker "罗翔"
+
 ```
 
 ### Q&A
